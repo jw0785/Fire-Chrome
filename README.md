@@ -42,9 +42,8 @@ use `ln` or `ln.exe` on windows
 `userContent.css` has to be copied to the profile dir, symlink won't take effect. reasons unknown.
 
 ## author css
-some change are ignored by firefox, we have no choice but to inject author css with *tampermonkey*
-see `./Tampermonekey/*.user.js`,
-anyway, `:selection` breaks alot it's probably not going to work.
+tested fixed in 161
+`::selection` in *userContent* currently needs `cp` the file directly to the profile dir on all platforms
 
 ## more fix
 [fix ff background staging that causes memory leak](https://gist.github.com/jw0785/acae3efc3ab54f42e523807411367b81)
