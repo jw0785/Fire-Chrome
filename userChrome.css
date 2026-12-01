@@ -588,6 +588,13 @@ toolbarspring:not(#vertical-spacer) {
     overflow: hidden !important;
   }
 }
+/* undo PWA min size limit misfeature */
+:root[taskbartab]:not([popup-window]) {
+  min-width: 400px !important;
+}
+:root[taskbartab] {
+  --urlbar-container-min-width: 150px !important;
+}
 /* accent color */
 /* @-moz-document regexp("chrome:\/\/(?!devtools).*"), regexp("about:(?!blank).*"), url("about:blank") {
   * {
