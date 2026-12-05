@@ -19,21 +19,21 @@ use `ln` or `ln.exe` on windows
     <tr>
         <td width="50%">
             <p align="center"><strong>Default Firefox</strong></p>
-            <img src="doc/before.png" alt="Default Firefox">
+            <img src="_doc/before.png" alt="Default Firefox">
         </td>
         <td width="50%">
             <p align="center"><strong>Fire Chrome</strong></p>
-            <img src="doc/after.png" alt="Fire Chrome">
+            <img src="_doc/after.png" alt="Fire Chrome">
         </td>
     </tr>
     <tr>
         <td width="30%">
             <p align="center"><strong>Default Firefox</strong></p>
-            <img src="doc/default_context.png" alt="Default Firefox">
+            <img src="_doc/default_context.png" alt="Default Firefox">
         </td>
         <td width="70%">
             <p align="center"><strong>Fire Chrome</strong></p>
-            <img src="doc/fixed_context.png" alt="Fire Chrome">
+            <img src="_doc/fixed_context.png" alt="Fire Chrome">
         </td>
     </tr>
 </table>
