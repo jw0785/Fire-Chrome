@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         FF selection fix
 // @namespace    http://tampermonkey.net/
-// @version      1.0.1
-// @description  parse and highlight English on web pages.
+// @version      1.1.0
+// @description  Give Firefox a visible default ::selection color without overriding a page's own ::selection rules.
 // @author       jw0785
 // @match        *://*/*
 // @grant        none
@@ -11,55 +11,28 @@
 (function() {
     'use strict';
 
+    // Acts as a low-priority default rather than an override:
+    // - no !important, and the <style> is inserted first, so any page ::selection rule
+    //   (global or scoped, e.g. tailwind `selection:*` utilities on reddit) still wins where it applies.
+    // - no custom properties on :root, so the page's own variables are left alone.
+    // Text inside shadow roots isn't covered (document styles don't reach it); userContent.css does.
+    // Colors match chrome/userContent.css.
     const selection_style = `
-    :root {
-      --color-accent-primary-selected: var(--color-accent-attention) !important;
-    }
     @media (prefers-color-scheme: light) {
-      :root {
-        --color-accent-primary: #2656c9 !important;
-        --color-accent-attention: #4766cb !important;
-        --text-color-accent-primary-selected: #ffffff  !important;
+      ::selection {
+        background-color: #2656c9;
+        color: #ffffff;
       }
     }
     @media (prefers-color-scheme: dark) {
-      :root {
-        --color-accent-primary: #aec6f6 !important;
-        --color-accent-attention: #17379d !important;
-        --text-color-accent-primary-selected: #ffffff !important;
+      ::selection {
+        background-color: #aec6f6;
+        color: #000000;
       }
     }
-    ::selection {
-      background: var(--color-accent-primary-selected) !important;
-      background-color: var(--color-accent-primary-selected) !important;
-      color: var(--text-color-accent-primary-selected) !important;
-    }
     `;
-    function hasSelectionRule(exclude) {
-        for (const sheet of document.styleSheets) {
-            if (exclude && sheet.ownerNode === exclude) continue;
-            try {
-                for (const rule of sheet.cssRules) {
-                    if (rule.selectorText && rule.selectorText.includes('::selection')) return true;
-                    if (rule.cssRules) {
-                        for (const inner of rule.cssRules) {
-                            if (inner.selectorText && inner.selectorText.includes('::selection')) return true;
-                        }
-                    }
-                }
-            } catch (e) {}
-        }
-        return false;
-    }
-
-    if (hasSelectionRule(null)) return;
 
     const style = document.createElement('style');
-    style.type = 'text/css';
     style.textContent = selection_style;
-    document.head.appendChild(style);
-
-    setTimeout(() => {
-        if (hasSelectionRule(style)) style.remove();
-    }, 5000);
+    (document.head || document.documentElement).prepend(style);
 })();
