@@ -1,3 +1,4 @@
+/* remember cp into profile dir symlink still not working reliably */
 /* colors */
 :root {
   --color-accent-primary-selected: var(--color-accent-attention) !important;
@@ -32,6 +33,15 @@
     }
     body {
         background: var(--toolbar-bgcolor) !important;
+    }
+}
+/* split view tab picker: kill purple->red gradient (opentabs.css :root + shadow .sticky-header) */
+@-moz-document url-prefix(about:opentabs) {
+    :root {
+        background: var(--toolbar-bgcolor) !important;
+    }
+    .sticky-header {
+        background: linear-gradient(to bottom, var(--toolbar-bgcolor) 95%, transparent) !important;
     }
 }
 @-moz-document url(about:privatebrowsing) {
